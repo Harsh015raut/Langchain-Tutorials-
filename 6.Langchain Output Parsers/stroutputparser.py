@@ -1,0 +1,28 @@
+from langchain_openai import ChatOpenAI
+from dotenv import load_dotenv 
+from langchain_core.prompts import PromptTemplate
+
+load_dotenv()
+
+
+model = ChatOpenAI()
+
+# 1st Prompt -> detailed report
+template1 = PromptTemplate(
+    template="Write a detailed report on {topic}",
+    input_variables=['topic']
+)
+# 2nd prompt -> Summary
+template2 = PromptTemplate(
+    template="Write a 5 line summary on the following text. /n {text}",
+    input_variables = ['text']
+)
+promtp1 = template1.invoke({'topic':'black hole'})
+
+result = model.invoke(promtp1)
+
+promtp2 = template2.invoke({'text':result.content})
+
+result1 = model.invoke(promtp2)
+
+print(result1.content)
